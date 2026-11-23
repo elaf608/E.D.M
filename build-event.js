@@ -345,6 +345,7 @@ form.addEventListener("reset", () => {
   resultBox.innerHTML = "";
   resultBox.classList.remove("visible");
   feedback.textContent = "";
-  setTimeout(updateProgress); 
+  setTimeout(updateProgress); // the fields are reset just after this event
+});
 
 updateProgress();
