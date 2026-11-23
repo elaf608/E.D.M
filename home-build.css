@@ -159,7 +159,7 @@ blockquote,
 }
 
 .card img {
-  width: 300px;
+  width: 100%;
   height: 180px;
   object-fit: cover;
   border-radius: 10px;
@@ -473,6 +473,7 @@ body > footer a {
     }
 }
 
+
 .plan-by-occasion {
   text-align: center;
 }
@@ -507,6 +508,7 @@ body > footer a {
 }
 
 
+
 [hidden] {
   display: none !important;
 }
@@ -527,7 +529,7 @@ body > footer a {
 }
 
 
-
+/* STYLE QUIZ (home page) */
 
 .quiz-intro {
   text-align: center;
@@ -671,7 +673,7 @@ body > footer a {
 }
 
 
-/* PROGRESS BAR (Build Your Event) */
+
 
 .plan-progress {
   margin-bottom: 0.5rem;
@@ -723,7 +725,7 @@ body > footer a {
 }
 
 
-/* COMPLETION REWARD (Build Your Event) */
+
 
 .plan-ready {
   max-width: 42rem;
@@ -835,7 +837,7 @@ body > footer a {
 }
 
 
-/* COUNTDOWN (plan ready screen) */
+
 
 .plan-countdown {
   display: inline-flex;

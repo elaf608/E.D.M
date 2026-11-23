@@ -35,20 +35,6 @@
                     Choose Décor Options
                 </a>
                 <p id="decor-selection-status" role="status"></p>
-            </div>
-
-            <section class="intro">
-            <h1>Build Your Event</h1>
-            <p>Tell us about your event and we will prepare a quotation for you.</p>
-        </section>
-
-        <form class="build-form" id="build-form" method="post">
-            <div class="choose-decor">
-                <p>Choose at least one décor option before filling in your event details.</p>
-                <a class="btn" href="decor-options.html" id="choose-decor-link">
-                    Choose Décor Options
-                </a>
-                <p id="decor-selection-status" role="status"></p>
                 <p id="style-note"></p>
             </div>
 
@@ -71,15 +57,14 @@
                 </ol>
             </div>
 
-
             <h3>Your Details</h3>
-            <p id="decor-note"></p>
 
             <label for="name">Customer Name</label>
             <input type="text" id="name" name="name" required>
 
             <label for="type">Event Type</label>
-            <select id="type" name="type">
+            <select id="type" name="type" required>
+                <option value="" disabled selected>Choose an event type</option>
                 <option value="bridal-shower">Bridal Shower</option>
                 <option value="themed-party">Themed Party</option>
                 <option value="birthday">Birthday</option>
@@ -127,15 +112,16 @@
             </div>
 
             <label for="color">Color theme</label>
-            <select id="color" name="color">
-                <option>Pink</option>
-                <option>Blue</option>
-                <option>Red</option>
-                <option>Green</option>
-                <option>Purple</option>
-                <option>White</option>
-                <option>Gold</option>
-                <option>Custom (write it in the requests)</option>
+            <select id="color" name="color" required>
+                <option value="" disabled selected>Choose a colour</option>
+                <option value="Pink">Pink</option>
+                <option value="Blue">Blue</option>
+                <option value="Red">Red</option>
+                <option value="Green">Green</option>
+                <option value="Purple">Purple</option>
+                <option value="White">White</option>
+                <option value="Gold">Gold</option>
+                <option value="Custom">Custom (write it in the requests)</option>
             </select>
 
             <label for="requests">Additional requests</label>
@@ -150,6 +136,21 @@
             <div id="estimate-result" role="status"></div>
             <p id="form-feedback" role="status"></p>
         </form>
+
+        <section class="plan-ready" id="plan-ready" tabindex="-1" aria-labelledby="plan-ready-title" hidden>
+            <p class="plan-kicker">Plan complete</p>
+            <h2 id="plan-ready-title">Your event plan is ready!</h2>
+            <p class="plan-countdown" id="plan-countdown"></p>
+            <p>Thank you, <span id="plan-name"></span>. We have received your quotation request.
+               This is a demo form.</p>
+            <dl class="plan-summary" id="plan-summary"></dl>
+            <p class="plan-total">Estimated total: AED <span id="plan-total"></span></p>
+            <p class="note">This is an estimate only. We will confirm your final quotation.</p>
+            <div class="form-buttons">
+                <button type="button" id="plan-edit" class="btn-outline">Edit My Plan</button>
+                <a class="btn" href="index.html">Back to Home</a>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -161,6 +162,7 @@
             <a href="services.html">Services</a>
             <a href="decor-options.html">Decor Options</a>
             <a href="gallery.html">Gallery</a>
+            <a href="build-event.html">Build Your Event</a>
             <a href="contact.html">About &amp; Contact</a>
         </p>
         <p>&copy; 2026 The Final Detail. All rights reserved.</p>
@@ -187,7 +189,23 @@
 
             if (selectedNames.length > 0) {
                 decorStatus.textContent = `Selected décor: ${selectedNames.join(", ")}.`;
+                decorLink.textContent = "Change Décor Options";
             }
+
+            
+            decorLink.addEventListener("click", () => {
+                const carry = new URLSearchParams();
+                for (const value of selectedDecor) carry.append("decor", value);
+                const typeValue = form.querySelector("#type").value;
+                const dateValue = form.querySelector("#date").value;
+                const colorValue = form.querySelector("#color").value;
+                const styleValue = new URLSearchParams(window.location.search).get("style");
+                if (typeValue) carry.set("event", typeValue);
+                if (dateValue) carry.set("date", dateValue);
+                if (colorValue) carry.set("color", colorValue);
+                if (styleValue) carry.set("style", styleValue);
+                decorLink.href = "decor-options.html?" + carry.toString();
+            });
 
             function requireDecor(event) {
                 if (selectedNames.length > 0) {
