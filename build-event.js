@@ -18,6 +18,7 @@ const EXTRAS_PRICES = {
   "Extra-decorations": 400
 };
 
+// Names for styles that come from the style quiz on the home page
 const STYLE_NAMES = {
   "romantic-pink": "Romantic Pink",
   "elegant-burgundy": "Elegant Burgundy",
@@ -39,7 +40,7 @@ const feedback = document.querySelector("#form-feedback");
 const params = new URLSearchParams(window.location.search);
 
 
-
+// Today's date in the visitor's own time zone (toISOString() alone is UTC).
 function localToday() {
   const now = new Date();
   now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
@@ -49,7 +50,7 @@ function localToday() {
 dateInput.min = localToday();
 
 
-
+// ---------- Pre-fill from the home page, décor page and style quiz ----------
 
 function preselect(select, value) {
   const match = [...select.options].find((option) => option.value === value);
@@ -58,7 +59,7 @@ function preselect(select, value) {
   }
   select.value = value;
   for (const option of select.options) {
-    option.defaultSelected = option === match; 
+    option.defaultSelected = option === match; // keeps it after Reset
   }
 }
 
@@ -78,7 +79,7 @@ if (styleName) {
 }
 
 
-
+// ---------- Estimate ----------
 
 function calculateEstimate() {
   const guests = Number(guestsInput.value);
@@ -131,7 +132,7 @@ function showEstimate() {
 document.querySelector("#estimate-button").addEventListener("click", showEstimate);
 
 
-
+// ---------- Progress bar ----------
 
 const progressBox = document.querySelector("#plan-progress");
 const progressText = document.querySelector("#progress-text");
@@ -172,6 +173,7 @@ function updateProgress() {
 }
 
 
+// ---------- Completion reward ----------
 
 const planReady = document.querySelector("#plan-ready");
 const planName = document.querySelector("#plan-name");
@@ -189,7 +191,7 @@ function selectedDecorNames() {
     .map((input) => input.dataset.label);
 }
 
-
+// Whole days from today (visitor's time zone) until the event date
 function daysUntil(value) {
   const today = new Date(localToday() + "T00:00:00");
   const eventDay = new Date(value + "T00:00:00");
@@ -197,6 +199,7 @@ function daysUntil(value) {
 }
 
 function showCountdown() {
+  // Create the countdown spot if the page doesn't have one yet
   let box = document.querySelector("#plan-countdown");
   if (!box) {
     box = document.createElement("p");
@@ -218,6 +221,7 @@ function showCountdown() {
   words.textContent = `${days === 1 ? "day" : "days"} to go until your ${eventName} ✨`;
   box.replaceChildren(number, " ", words);
 
+  // Count up to the number for a little flourish (skipped for reduced motion)
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || days < 2) {
     number.textContent = days;
     return;
@@ -278,7 +282,7 @@ function showPlan() {
   if (styleName) rows.splice(1, 0, ["Style", styleName]);
   if (requests) rows.push(["Requests", requests]);
 
-  
+  // Built with textContent so anything the visitor typed is shown as plain text
   planSummary.replaceChildren(...rows.map(([label, value]) => {
     const row = document.createElement("div");
     const dt = document.createElement("dt");
@@ -312,12 +316,13 @@ document.querySelector("#plan-edit").addEventListener("click", () => {
 });
 
 
-
+// ---------- Form events ----------
 
 form.addEventListener("input", () => {
   feedback.textContent = "";
   updateProgress();
-  
+  // Keep an open estimate up to date, but only while the form is valid,
+  // so the browser doesn't pop up a validation bubble on every keystroke.
   if (resultBox.classList.contains("visible") && form.checkValidity()) {
     showEstimate();
   }
