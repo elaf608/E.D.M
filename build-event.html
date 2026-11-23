@@ -37,6 +37,41 @@
                 <p id="decor-selection-status" role="status"></p>
             </div>
 
+            <section class="intro">
+            <h1>Build Your Event</h1>
+            <p>Tell us about your event and we will prepare a quotation for you.</p>
+        </section>
+
+        <form class="build-form" id="build-form" method="post">
+            <div class="choose-decor">
+                <p>Choose at least one décor option before filling in your event details.</p>
+                <a class="btn" href="decor-options.html" id="choose-decor-link">
+                    Choose Décor Options
+                </a>
+                <p id="decor-selection-status" role="status"></p>
+                <p id="style-note"></p>
+            </div>
+
+            <div class="plan-progress" id="plan-progress">
+                <div class="plan-progress-head">
+                    <span id="progress-text">0 of 6 steps completed</span>
+                    <span id="progress-percent" aria-hidden="true">0%</span>
+                </div>
+                <div class="progress-track" id="progress-track" role="progressbar"
+                     aria-label="Event plan progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+                <ol class="progress-steps">
+                    <li data-step="decor">Décor</li>
+                    <li data-step="name">Name</li>
+                    <li data-step="type">Event type</li>
+                    <li data-step="date">Date</li>
+                    <li data-step="guests">Guests</li>
+                    <li data-step="colour">Colour</li>
+                </ol>
+            </div>
+
+
             <h3>Your Details</h3>
             <p id="decor-note"></p>
 

@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
-  <link rel="stylesheet" href="decor-and-contact.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Décor Options | The Final Detail</title>
+  <link rel="stylesheet" href="decor-and-contact.css">
   <link rel="stylesheet" href="dark.css">
   <script src="decor-options.js" defer></script>
-  <title>Décor Options | The Final Detail</title>
 </head>
 
 <body>
@@ -25,13 +25,14 @@
   </header>
 
   <main>
-    <h1>Décor Options</h1>
-    <p>Choose the setups you’d like for your celebration.</p>
+    <section class="intro">
+      <h1>Décor Options</h1>
+      <p>Choose the setups you’d like for your celebration.</p>
+    </section>
 
-    <form action="build-event.html" method="get">
+    <form id="decor-form" action="build-event.html" method="get">
       <fieldset>
         <legend>Select your décor</legend>
-
 
         <div class="decor-options">
           <article class="decor-card">
@@ -69,21 +70,32 @@
             <label for="drinks-table">Select Drinks Table</label>
           </article>
         </div>
-
       </fieldset>
+
       <div class="decor-summary">
         <h2>Your Selected Décor</h2>
-        <p id="decor-count">0 options selected</p>
+        <p id="decor-count" role="status">0 options selected</p>
         <ul id="selected-decor-list"></ul>
       </div>
 
       <button type="submit">Build My Event</button>
+      <p id="decor-error" role="alert"></p>
     </form>
   </main>
 
   <footer>
-    <p>The Final Detail</p>
+    <h2>The Final Detail</h2>
     <p>Where every detail matters.</p>
+    <p>Creating memorable occasions, one detail at a time.</p>
+    <p>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="decor-options.html">Décor Options</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="build-event.html">Build Your Event</a>
+      <a href="contact.html">About &amp; Contact</a>
+    </p>
+    <p>&copy; 2026 The Final Detail. All rights reserved.</p>
   </footer>
   <script src="theme.js"></script>
 </body>

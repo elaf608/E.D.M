@@ -37,6 +37,7 @@
         nav {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 18px;
         }
 
@@ -143,7 +144,7 @@
             margin-top: 50px;
         }
 
-        footer {
+        body > footer {
             background: #70181d;
             color: white;
             text-align: center;
@@ -151,7 +152,7 @@
             margin-top: 30px;
         }
 
-        footer a {
+        body > footer a {
             color: white;
             text-decoration: none;
             margin: 0 7px;
@@ -187,142 +188,6 @@
             }
         }
 
-        /* DARK MODE BUTTON */
-
-        #theme-toggle {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #70181d;
-            border-radius: 25px;
-            padding: 9px 15px;
-            font-family: Georgia, serif;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        #theme-toggle:hover {
-            opacity: 0.8;
-        }
-
-
-        /* DARK MODE COLOURS */
-
-        body.dark-mode {
-            background-color: #70181d;
-            color: #fdebf0;
-        }
-
-        /* Header */
-
-        body.dark-mode header {
-            background-color: #70181d;
-            color: #fdebf0;
-            border-bottom: 1px solid #fdebf0;
-        }
-
-        body.dark-mode header h2 {
-            color: #fdebf0;
-        }
-
-        /* Navigation */
-
-        body.dark-mode nav a {
-            color: #fdebf0;
-        }
-
-        /* Main headings and text */
-
-        body.dark-mode h1,
-        body.dark-mode h2,
-        body.dark-mode h3,
-        body.dark-mode p,
-        body.dark-mode li,
-        body.dark-mode figcaption {
-            color: #fdebf0;
-        }
-
-        /* Service and gallery cards */
-
-        body.dark-mode .service-card,
-        body.dark-mode figure,
-        body.dark-mode .decor-card,
-        body.dark-mode .decor-form {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #fdebf0;
-        }
-
-        /* Images */
-
-        body.dark-mode img {
-            border: 1px solid #fdebf0;
-        }
-
-        /* Buttons */
-
-        body.dark-mode button {
-            background-color: #fdebf0;
-            color: #70181d;
-            border-color: #fdebf0;
-        }
-
-        body.dark-mode button:hover,
-        body.dark-mode .filters button.active {
-            background-color: #70181d;
-            color: #fdebf0;
-        }
-
-        /* Links and quotation buttons */
-
-        body.dark-mode a {
-            color: #fdebf0;
-        }
-
-        body.dark-mode .quote-button,
-        body.dark-mode .card-links a {
-            background-color: #fdebf0;
-            color: #70181d;
-        }
-
-        /* Special sections */
-
-        body.dark-mode .quote-section {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #fdebf0;
-        }
-
-        /* Form fields */
-
-        body.dark-mode input,
-        body.dark-mode select,
-        body.dark-mode textarea {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #fdebf0;
-        }
-
-        /* Footer */
-
-        body.dark-mode footer {
-            background-color: #70181d;
-            color: #fdebf0;
-            border-top: 1px solid #fdebf0;
-        }
-
-        body.dark-mode footer h2,
-        body.dark-mode footer p,
-        body.dark-mode footer a {
-            color: #fdebf0;
-        }
-
-        /* Dark mode toggle */
-
-        body.dark-mode #theme-toggle {
-            background-color: #fdebf0;
-            color: #70181d;
-            border-color: #fdebf0;
-        }
     </style>
 </head>
 
@@ -520,7 +385,8 @@
             <a href="services.html">Services</a>
             <a href="decor-options.html">Decor Options</a>
             <a href="gallery.html">Gallery</a>
-            <a href="contact.html">About & Contact</a>
+            <a href="build-event.html">Build Your Event</a>
+            <a href="contact.html">About &amp; Contact</a>
         </p>
         <p>&copy; 2026 The Final Detail. All rights reserved.</p>
     </footer>

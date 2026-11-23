@@ -11,7 +11,14 @@ const checkButton = document.querySelector("#check-button");
 const result = document.querySelector("#availability-result");
 
 
-checkDate.min = new Date().toISOString().split("T")[0];
+// Today's date in the visitor's own time zone (toISOString() alone is UTC).
+function localToday() {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  return now.toISOString().split("T")[0];
+}
+
+checkDate.min = localToday();
 
 function checkAvailability() {
   const chosen = checkDate.value;
@@ -21,46 +28,25 @@ function checkAvailability() {
     return;
   }
 
+  if (chosen < checkDate.min) {
+    result.textContent = "Please choose a date from today onwards.";
+    return;
+  }
+
   if (BOOKED_DATES.includes(chosen)) {
     result.textContent = "Sorry, this date is already booked. Please try another date.";
     return;
   }
 
-  result.innerHTML =
-    "Good news, this date is available! " +
-    '<a href="build-event.html?date=' + chosen + '">Request a Quotation</a>';
+  const link = document.createElement("a");
+  link.href = "build-event.html?date=" + encodeURIComponent(chosen);
+  link.textContent = "Request a Quotation";
+
+  result.replaceChildren("Good news, this date is available! ", link);
 }
 
 checkButton.addEventListener("click", checkAvailability);
 
-
 checkDate.addEventListener("input", () => {
   result.textContent = "";
 });
-
-// Past Events carousel
-const photos = document.querySelectorAll("#past-events .featured figure");
-const controls = document.querySelector("#featured-controls");
-
-if (photos.length > 1 && controls) {
-  const previous = document.querySelector("#featured-prev");
-  const next = document.querySelector("#featured-next");
-  const count = document.querySelector("#featured-count");
-  let currentPhoto = 0;
-
-  function showPhoto(index) {
-    currentPhoto = (index + photos.length) % photos.length;
-
-    photos.forEach((photo, position) => {
-      photo.hidden = position !== currentPhoto;
-    });
-
-    count.textContent = `${currentPhoto + 1} of ${photos.length}`;
-  }
-
-  previous.addEventListener("click", () => showPhoto(currentPhoto - 1));
-  next.addEventListener("click", () => showPhoto(currentPhoto + 1));
-
-  showPhoto(0);
-  controls.hidden = false;
-}

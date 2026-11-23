@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="dark.css">
     <title>Gallery | The Final Detail</title>
 
     <style>
@@ -47,6 +46,7 @@
         nav {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 18px;
         }
 
@@ -212,7 +212,7 @@
 
         /* FOOTER */
 
-        footer {
+        body > footer {
             background-color: #70181d;
             color: white;
             text-align: center;
@@ -220,18 +220,18 @@
             margin-top: 30px;
         }
 
-        footer h2 {
+        body > footer h2 {
             font-size: 25px;
         }
 
-        footer a {
+        body > footer a {
             color: white;
             text-decoration: none;
             margin: 0 7px;
             font-size: 14px;
         }
 
-        footer a:hover {
+        body > footer a:hover {
             text-decoration: underline;
         }
 
@@ -278,143 +278,6 @@
 
         }
 
-        /* DARK MODE BUTTON */
-
-        #theme-toggle {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #70181d;
-            border-radius: 25px;
-            padding: 9px 15px;
-            font-family: Georgia, serif;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        #theme-toggle:hover {
-            opacity: 0.8;
-        }
-
-
-        /* DARK MODE COLOURS */
-
-        body.dark-mode {
-            background-color: #70181d;
-            color: #fdebf0;
-        }
-
-        /* Header */
-
-        body.dark-mode header {
-            background-color: #70181d;
-            color: #fdebf0;
-            border-bottom: 1px solid #fdebf0;
-        }
-
-        body.dark-mode header h2 {
-            color: #fdebf0;
-        }
-
-        /* Navigation */
-
-        body.dark-mode nav a {
-            color: #fdebf0;
-        }
-
-        /* Main headings and text */
-
-        body.dark-mode h1,
-        body.dark-mode h2,
-        body.dark-mode h3,
-        body.dark-mode p,
-        body.dark-mode li,
-        body.dark-mode figcaption {
-            color: #fdebf0;
-        }
-
-        /* Service and gallery cards */
-
-        body.dark-mode .service-card,
-        body.dark-mode figure,
-        body.dark-mode .decor-card,
-        body.dark-mode .decor-form {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #fdebf0;
-        }
-
-        /* Images */
-
-        body.dark-mode img {
-            border: 1px solid #fdebf0;
-        }
-
-        /* Buttons */
-
-        body.dark-mode button {
-            background-color: #fdebf0;
-            color: #70181d;
-            border-color: #fdebf0;
-        }
-
-        body.dark-mode button:hover,
-        body.dark-mode .filters button.active {
-            background-color: #70181d;
-            color: #fdebf0;
-        }
-
-        /* Links and quotation buttons */
-
-        body.dark-mode a {
-            color: #fdebf0;
-        }
-
-        body.dark-mode .quote-button,
-        body.dark-mode .card-links a {
-            background-color: #fdebf0;
-            color: #70181d;
-        }
-
-        /* Special sections */
-
-        body.dark-mode .quote-section {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #fdebf0;
-        }
-
-        /* Form fields */
-
-        body.dark-mode input,
-        body.dark-mode select,
-        body.dark-mode textarea {
-            background-color: #70181d;
-            color: #fdebf0;
-            border: 1px solid #fdebf0;
-        }
-
-        /* Footer */
-
-        body.dark-mode footer {
-            background-color: #70181d;
-            color: #fdebf0;
-            border-top: 1px solid #fdebf0;
-        }
-
-        body.dark-mode footer h2,
-        body.dark-mode footer p,
-        body.dark-mode footer a {
-            color: #fdebf0;
-        }
-
-        /* Dark mode toggle */
-
-        body.dark-mode #theme-toggle {
-            background-color: #fdebf0;
-            color: #70181d;
-            border-color: #fdebf0;
-        }
-
         figure[data-images] {
             cursor: pointer;
         }
@@ -447,19 +310,33 @@
             display: block;
         }
 
-        .close {
+        .lightbox .close {
             position: fixed;
             top: 15px;
             right: 25px;
+            background: none;
+            border: 0;
+            padding: 0 8px;
             color: #fff;
             font-size: 40px;
+            line-height: 1;
             cursor: pointer;
+        }
+
+        .lightbox .close:focus-visible {
+            outline: 2px solid #fff;
+        }
+
+        figure[data-images]:focus-visible {
+            outline: 3px solid #70181d;
+            outline-offset: 3px;
         }
 
         .gallery-grid.show-all-mode figure.extra {
             display: none;
         }
     </style>
+    <link rel="stylesheet" href="dark.css">
 </head>
 
 
@@ -662,7 +539,7 @@
             <!-- 7. CLASSY EVENTS -->
 
             <figure data-category="classy-events"
-                data-images="ce45.jpeg,ce1.jpeg,ce46.jpeg,ce3.jpeg,ce4.jpeg,ce5.jpeg,ce6.jpeg,ce13.jpeg,ce8.jpeg,ce11.jpeg,ce12.jpeg,ce7.jpeg,">
+                data-images="ce45.jpeg,ce1.jpeg,ce46.jpeg,ce3.jpeg,ce4.jpeg,ce5.jpeg,ce6.jpeg,ce13.jpeg,ce8.jpeg,ce11.jpeg,ce12.jpeg,ce7.jpeg">
                 <img src="ce1.jpeg" alt="Sophisticated classy event table styling">
 
                 <figcaption>
@@ -677,7 +554,7 @@
 
             <figure data-category="ramadan-gatherings" data-images="ra.jpeg,ra1.jpeg,ra2.jpeg">
 
-                <img src="r" alt="Elegant Ramadan gathering decorations">
+                <img src="ra.jpeg" alt="Elegant Ramadan gathering decorations">
 
                 <figcaption>
                     Ramadan Gathering
@@ -750,7 +627,9 @@
 
             <a href="gallery.html">Gallery</a>
 
-            <a href="contact.html">About & Contact</a>
+            <a href="build-event.html">Build Your Event</a>
+
+            <a href="contact.html">About &amp; Contact</a>
 
         </p>
 
@@ -761,8 +640,8 @@
 
     </footer>
 
-    <div id="lightbox" class="lightbox">
-        <span class="close">&times;</span>
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Event photos" hidden>
+        <button type="button" class="close" aria-label="Close photos">&times;</button>
         <div id="lightbox-images"></div>
     </div>
 
@@ -804,24 +683,60 @@
 
         const lightbox = document.getElementById("lightbox");
         const lightboxImages = document.getElementById("lightbox-images");
+        const closeButton = lightbox.querySelector(".close");
+        let lastOpener = null;
 
-        document.querySelectorAll("figure[data-images]").forEach(item => {
-            item.addEventListener("click", () => {
-                lightboxImages.innerHTML = "";
-                item.dataset.images.split(",").forEach(src => {
+        function openLightbox(item) {
+            const caption = item.querySelector("figcaption").textContent.trim();
+            lightboxImages.replaceChildren();
+
+            item.dataset.images.split(",")
+                .map(src => src.trim())
+                .filter(Boolean)               // ignore empty entries (e.g. a trailing comma)
+                .forEach((src, i) => {
                     const img = document.createElement("img");
-                    img.src = src.trim();
+                    img.src = src;
+                    img.alt = `${caption} - photo ${i + 1}`;
+                    img.loading = "lazy";
                     lightboxImages.appendChild(img);
                 });
-                lightbox.classList.add("open");
+
+            lastOpener = item;
+            lightbox.hidden = false;
+            lightbox.classList.add("open");
+            document.body.style.overflow = "hidden";
+            closeButton.focus();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            lightbox.hidden = true;
+            document.body.style.overflow = "";
+            if (lastOpener) lastOpener.focus();
+        }
+
+        document.querySelectorAll("figure[data-images]").forEach(item => {
+            // Make the photo cards usable with a keyboard too
+            item.tabIndex = 0;
+            item.setAttribute("role", "button");
+            item.setAttribute("aria-label",
+                "View photos: " + item.querySelector("figcaption").textContent.trim());
+
+            item.addEventListener("click", () => openLightbox(item));
+            item.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openLightbox(item);
+                }
             });
         });
 
-        document.querySelector(".close").addEventListener("click", () => {
-            lightbox.classList.remove("open");
-        });
+        closeButton.addEventListener("click", closeLightbox);
         lightbox.addEventListener("click", e => {
-            if (e.target === lightbox) lightbox.classList.remove("open");
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
         });
     </script>
 <script src="theme.js"></script>

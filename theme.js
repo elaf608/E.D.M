@@ -5,6 +5,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   if (themeToggle) {
     themeToggle.textContent = theme === "dark" ? "Light" : "Dark";
+    themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
   }
 }
 

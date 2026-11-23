@@ -19,7 +19,7 @@
       <a href="gallery.html">Gallery</a>
       <a href="build-event.html">Build Your Event</a>
       <a href="contact.html">About & Contact</a>
-      <button type="button" id="theme-toggle" class="theme-toggle"></button>
+      <button type="button" id="theme-toggle" class="theme-toggle">Dark</button>
     </nav>
   </header>
 
@@ -39,19 +39,92 @@
       <option value="bridal-shower">Bridal shower</option>
       <option value="themed-party">Themed party</option>
       <option value="birthday">Birthday</option>
-      <option value="engagement-party">Engagement party</option>
+      <option value="engagement">Engagement party</option>
       <option value="henna-night">Henna night</option>
       <option value="baby-shower">Baby shower</option>
-      <option value="elegant-celebration">Elegant celebration</option>
+      <option value="classy-event">Classy event</option>
       <option value="ramadan-gathering">Ramadan gathering</option>
-      <option value="outdoor-winter-event">Outdoor winter event</option>
+      <option value="winter-outdoor">Winter outdoor event</option>
     </select>
 
     <button type="submit">Start Planning</button>
   </form>
 
-  <p><a href="decor-options.html">Explore Décor Options</a></p>
+  <p><a href="decor-options.html">Explore Décor Options</a> · <a href="#style-quiz">Not sure? Take the style quiz</a></p>
 </section>
+
+    <section class="style-quiz" id="style-quiz" aria-labelledby="quiz-title">
+      <h2 class="section-title" id="quiz-title">Find Your Style</h2>
+      <p class="quiz-intro">Answer four quick questions and we will match you with a décor style.</p>
+
+      <form id="quiz-form" class="quiz-card">
+        <p class="quiz-step" id="quiz-step" aria-live="polite">Question 1 of 4</p>
+        <div class="quiz-track" aria-hidden="true"><span id="quiz-track-fill"></span></div>
+
+        <fieldset class="quiz-question">
+          <legend>Which colours do you like most?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="colour" value="pink" data-scores="romantic-pink:3"> Blush and pastel pinks</label>
+            <label class="quiz-option"><input type="radio" name="colour" value="burgundy" data-scores="elegant-burgundy:3"> Deep burgundy and red</label>
+            <label class="quiz-option"><input type="radio" name="colour" value="gold" data-scores="golden-glam:3"> Gold and champagne</label>
+            <label class="quiz-option"><input type="radio" name="colour" value="green" data-scores="fresh-garden:3"> Greenery and natural tones</label>
+            <label class="quiz-option"><input type="radio" name="colour" value="white" data-scores="timeless-white:3"> White and ivory</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-question">
+          <legend>Do you prefer soft or bold decorations?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="look" value="soft" data-scores="romantic-pink:2,timeless-white:1,fresh-garden:1"> Soft and delicate</label>
+            <label class="quiz-option"><input type="radio" name="look" value="balanced" data-scores="timeless-white:2,fresh-garden:1"> Somewhere in between</label>
+            <label class="quiz-option"><input type="radio" name="look" value="bold" data-scores="elegant-burgundy:2,golden-glam:2"> Bold and dramatic</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-question">
+          <legend>What mood would you like for your event?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="mood" value="romantic" data-scores="romantic-pink:2"> Romantic and dreamy</label>
+            <label class="quiz-option"><input type="radio" name="mood" value="glam" data-scores="golden-glam:2"> Glamorous and festive</label>
+            <label class="quiz-option"><input type="radio" name="mood" value="natural" data-scores="fresh-garden:2"> Relaxed and natural</label>
+            <label class="quiz-option"><input type="radio" name="mood" value="timeless" data-scores="timeless-white:2"> Calm and timeless</label>
+            <label class="quiz-option"><input type="radio" name="mood" value="refined" data-scores="elegant-burgundy:2"> Rich and refined</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-question">
+          <legend>What should your guests remember most?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="highlight" value="backdrop" data-decor="backdrops-draping"> A stunning backdrop</label>
+            <label class="quiz-option"><input type="radio" name="highlight" value="table" data-decor="dining-table"> A beautifully set table</label>
+            <label class="quiz-option"><input type="radio" name="highlight" value="candy" data-decor="candy-station"> A sweet candy station</label>
+            <label class="quiz-option"><input type="radio" name="highlight" value="food" data-decor="food-table"> A generous food display</label>
+            <label class="quiz-option"><input type="radio" name="highlight" value="drinks" data-decor="drinks-table"> A stylish drinks corner</label>
+          </div>
+        </fieldset>
+
+        <p id="quiz-error" role="alert"></p>
+
+        <div class="quiz-buttons">
+          <button type="button" id="quiz-back" class="btn-outline">Back</button>
+          <button type="button" id="quiz-next">Next</button>
+          <button type="submit" id="quiz-finish">See My Style</button>
+        </div>
+      </form>
+
+      <div id="quiz-result" class="quiz-card quiz-result" tabindex="-1" hidden>
+        <div class="style-swatch" id="result-swatch" aria-hidden="true"></div>
+        <p class="quiz-step">Your style is</p>
+        <h3 id="result-name"></h3>
+        <p id="result-description"></p>
+        <p><strong>Suggested décor</strong></p>
+        <ul id="result-decor"></ul>
+        <div class="quiz-buttons">
+          <a class="btn" id="result-build" href="build-event.html">Build My Event in This Style</a>
+          <button type="button" id="quiz-retake" class="btn-outline">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
 
     <section>
       <h2 class="section-title">Types of Events We Style</h2>
@@ -159,8 +232,8 @@
           <figcaption>Sweet 16 Celebration</figcaption>
         </figure>
 
-        <figure class="card">
-          <img src="" alt="Henna night decoration">
+       <figure class="card">
+          <img src="images/henna1.jpg" alt="Henna night decoration">
           <figcaption>Henna Night</figcaption>
         </figure>
 
@@ -210,12 +283,14 @@
       <a href="services.html">Services</a>
       <a href="decor-options.html">Decor Options</a>
       <a href="gallery.html">Gallery</a>
-      <a href="contact.html">Contact Us</a>
+      <a href="build-event.html">Build Your Event</a>
+      <a href="contact.html">About &amp; Contact</a>
     </p>
     <p>&copy; 2026 The Final Detail. All rights reserved.</p>
   </footer>
 
   <script src="home.js" defer></script>
+  <script src="quiz.js" defer></script>
   <script src="theme.js"></script>
 </body>
 
