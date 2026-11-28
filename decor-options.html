@@ -1,103 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose décor for your celebration — backdrops, dining table styling, candy stations, food and drinks tables — and design your own table.">
+  <meta name="theme-color" content="#70181d">
   <title>Décor Options | The Final Detail</title>
-  <link rel="stylesheet" href="decor-and-contact.css">
-  <link rel="stylesheet" href="dark.css">
-  <script src="decor-options.js" defer></script>
+  <link rel="icon" href="images/bow.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("finalDetailTheme")||"light"}catch(e){}</script>
 </head>
-
 <body>
-  <header>
-    <h2>The Final Detail</h2>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="decor-options.html" aria-current="page">Décor Options</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="build-event.html">Build Your Event</a>
-      <a href="contact.html">About &amp; Contact</a>
-      <button type="button" id="theme-toggle" class="theme-toggle">Dark</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a class="logo" href="index.html">The Final Detail</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="decor-options.html" aria-current="page">Décor Options</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="build-event.html">Build Your Event</a></li>
+        <li><a href="contact.html">About &amp; Contact</a></li>
+      </ul>
+      <div class="nav-tools">
+        <button type="button" class="bow-chip" id="bow-chip"><img src="images/bow.svg" alt=""><span class="n">0/6</span><span class="txt">bows</span></button>
+        <button type="button" class="icon-btn" id="music-toggle" aria-pressed="false" aria-label="Play background music">🎵</button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme">🕯️</button>
+        <button type="button" class="icon-btn hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <section class="intro">
-      <h1>Décor Options</h1>
-      <p>Choose the setups you’d like for your celebration.</p>
+  <main id="main">
+    <section class="page-hero" style="background-image:url('images/candy-jars.jpg')">
+      <div class="container">
+        <span class="eyebrow">Make it yours</span>
+        <h1>Décor Options</h1>
+        <p>Tap the setups you'd like for your celebration. Your picks are carried straight into Build Your Event.</p>
+      </div>
     </section>
 
-    <form id="decor-form" action="build-event.html" method="get">
-      <fieldset>
-        <legend>Select your décor</legend>
+    <section>
+      <div class="container">
+        <form id="decor-form" action="build-event.html" method="get">
+          <fieldset style="border:0;padding:0;margin:0;min-width:0">
+            <legend class="section-head" style="display:block;width:100%;margin-bottom:30px">
+              <span class="eyebrow">Step one</span>
+              <span style="font-family:var(--font-display);font-size:clamp(2rem,3.6vw,3rem);font-weight:600">Select your décor</span>
+            </legend>
+            <div class="decor-grid" id="decor-grid"></div>
+          </fieldset>
 
-        <div class="decor-options">
-          <article class="decor-card">
-            <h2>Backdrops &amp; Draping</h2>
-            <p>Frame your space with a statement backdrop, fabric draping, or both.</p>
-            <input type="checkbox" id="backdrops-draping" name="decor" value="backdrops-draping">
-            <label for="backdrops-draping">Select Backdrops &amp; Draping</label>
-          </article>
-
-          <article class="decor-card">
-            <h2>Dining Table Styling</h2>
-            <p>Style your guest tables with place settings, candles, centrepieces, and table cards.</p>
-            <input type="checkbox" id="dining-table" name="decor" value="dining-table">
-            <label for="dining-table">Select Dining Table Styling</label>
-          </article>
-
-          <article class="decor-card">
-            <h2>Candy Station</h2>
-            <p>Create a sweet display with candy jars, trays, and signs that match your theme.</p>
-            <input type="checkbox" id="candy-station" name="decor" value="candy-station">
-            <label for="candy-station">Select Candy Station</label>
-          </article>
-
-          <article class="decor-card">
-            <h2>Food Table</h2>
-            <p>Style your food display with linens, serving stands, and decorative accents.</p>
-            <input type="checkbox" id="food-table" name="decor" value="food-table">
-            <label for="food-table">Select Food Table</label>
-          </article>
-
-          <article class="decor-card">
-            <h2>Drinks Table</h2>
-            <p>Set up a dedicated drinks area with glassware and décor that matches your event.</p>
-            <input type="checkbox" id="drinks-table" name="decor" value="drinks-table">
-            <label for="drinks-table">Select Drinks Table</label>
-          </article>
-        </div>
-      </fieldset>
-
-      <div class="decor-summary">
-        <h2>Your Selected Décor</h2>
-        <p id="decor-count" role="status">0 options selected</p>
-        <ul id="selected-decor-list"></ul>
+          <div class="tray" id="tray">
+            <div>
+              <strong id="decor-count" role="status">0 options selected</strong>
+              <div class="track" style="width:180px;margin-top:6px" aria-hidden="true"><span id="decor-track"></span></div>
+            </div>
+            <div class="tray-items" id="selected-decor-list" aria-label="Your selected décor"></div>
+            <input type="hidden" name="color" id="carry-color" disabled>
+            <button type="submit" class="btn">Build My Event →</button>
+            <p class="error" id="decor-error" role="alert"></p>
+          </div>
+        </form>
       </div>
+      <button type="button" class="hidden-bow" data-bow="decor" aria-label="A hidden bow — collect it" style="right:3%;top:20px"></button>
+    </section>
 
-      <button type="submit">Build My Event</button>
-      <p id="decor-error" role="alert"></p>
-    </form>
+    <!-- ===== TABLE DESIGNER ===== -->
+    <section class="band" id="designer">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Play stylist</span>
+          <h2>Design your table</h2>
+          <p class="muted">Mix linens, flowers and candles to see your table come to life. Can you score a perfect 100?</p>
+          <div class="divider"></div>
+        </div>
+        <div class="designer">
+          <div class="designer-stage reveal" aria-live="polite">
+            <svg id="table-svg" viewBox="0 0 600 380" role="img" aria-labelledby="table-desc"><title id="table-desc">Preview of your table design</title></svg>
+          </div>
+          <div class="reveal d1">
+            <div class="control-group"><span>Tablecloth</span><div class="swatches" id="cloth-swatches"></div></div>
+            <div class="control-group"><span>Flowers</span><div class="swatches" id="flower-swatches"></div></div>
+            <div class="control-group">
+              <label for="candles" style="display:flex;justify-content:space-between;font-weight:500">Candles <output id="candles-out" for="candles">3</output></label>
+              <input type="range" id="candles" min="0" max="6" value="3" style="width:100%">
+            </div>
+            <div class="control-group" style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Table details">
+              <button type="button" class="chip" aria-pressed="true" data-detail="cards">✉ Place cards</button>
+              <button type="button" class="chip" aria-pressed="false" data-detail="bows">🎀 Tulle bows</button>
+              <button type="button" class="chip" aria-pressed="true" data-detail="glasses">🥂 Glassware</button>
+            </div>
+            <div class="style-score"><span style="font-size:1.8rem" id="score-ico">✨</span><div><b id="score">0</b><span class="muted"> / 100 style score</span><br><small id="score-msg"></small></div></div>
+            <div class="form-buttons">
+              <button type="button" class="btn" id="use-colours">Use this colour in my plan</button>
+              <button type="button" class="btn btn-outline" id="surprise">🎲 Surprise me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <h2>The Final Detail</h2>
-    <p>Where every detail matters.</p>
-    <p>Creating memorable occasions, one detail at a time.</p>
-    <p>
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="decor-options.html">Décor Options</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="build-event.html">Build Your Event</a>
-      <a href="contact.html">About &amp; Contact</a>
-    </p>
-    <p>&copy; 2026 The Final Detail. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <a class="logo" href="index.html">The Final Detail</a>
+      <p>Where every detail matters.<br>Creating memorable occasions, one detail at a time.</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="decor-options.html">Décor Options</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="build-event.html">Build Your Event</a>
+        <a href="contact.html">About &amp; Contact</a>
+      </nav>
+      <small>&copy; <span id="year">2026</span> The Final Detail. All rights reserved.</small>
+    </div>
   </footer>
-  <script src="theme.js"></script>
-</body>
 
+  <button type="button" class="icon-btn" id="to-top" aria-label="Back to top">↑</button>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/decor-options.js"></script>
+</body>
 </html>
